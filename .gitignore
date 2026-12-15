@@ -1,0 +1,5 @@
+/clutch-native
+/clutch-native.exe
+*.test
+*.test.exe
+*.out
