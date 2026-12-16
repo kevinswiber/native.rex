@@ -1,6 +1,10 @@
 package cli
 
 import (
+	"os"
+	"path/filepath"
+	"testing"
+
 	"golang.org/x/sys/windows"
 )
 
@@ -19,4 +23,12 @@ func processExists(pid int) bool {
 	defer windows.CloseHandle(h)
 	ev, _ := windows.WaitForSingleObject(h, 0)
 	return ev == uint32(windows.WAIT_TIMEOUT)
+}
+
+// Here the whole tree goes: the child of the program the helper started, too.
+func TestExecKilledTree(t *testing.T) {
+	report := filepath.Join(t.TempDir(), "report")
+	cmd := helper("exec", "--", "cmd.exe", "/d", "/c", os.Args[0], "__child")
+	cmd.Env = append(cmd.Env, "CLUTCH_NATIVE_TEST_HANG=1", "CLUTCH_NATIVE_TEST_REPORT="+report)
+	killAndExpectGone(t, cmd, report)
 }

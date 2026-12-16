@@ -44,7 +44,7 @@ var ops = map[string]handler{
 }
 
 // Modes are named in hello's answer beside the operations.
-var modes = []string{"lock", "run"}
+var modes = []string{"lock", "run", "exec"}
 
 func invalid(format string, a ...any) error {
 	return &fsops.Error{Code: fsops.Invalid, Msg: fmt.Sprintf(format, a...)}

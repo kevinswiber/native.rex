@@ -1,4 +1,4 @@
-// Package cli is the helper's command line: serve, lock, run and version.
+// Package cli is the helper's command line: serve, lock, run, exec and version.
 package cli
 
 import (
@@ -24,6 +24,7 @@ const usage = `usage:
   clutch-native serve
   clutch-native lock PATH ID
   clutch-native run [--delay-ms N] -- PROGRAM [ARG...]
+  clutch-native exec -- PROGRAM [ARG...]
   clutch-native version
 `
 
@@ -50,6 +51,8 @@ func Main(args []string) int {
 		return holdLock(args[1], args[2])
 	case "run":
 		return run.Main(args[1:])
+	case "exec":
+		return run.Exec(args[1:])
 	case "version":
 		fmt.Println(version.Version)
 		return 0

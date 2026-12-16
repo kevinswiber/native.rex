@@ -45,7 +45,7 @@ nothing runs it. An identical build leaves the installed file alone.
 
 ## What it does
 
-The program has three modes:
+The program has four modes:
 
 - `clutch-native serve` answers requests on standard input: file information, directory
   listings, creating and removing directories, moves, hard links, SHA-256, and process checks.
@@ -53,6 +53,9 @@ The program has three modes:
   It takes the same lock as clutch.rex's own Lua helpers, so the two exclude each other.
 - `clutch-native run -- PROGRAM [ARG...]` runs a background job and records its process ID and
   exit status. On Windows neither it nor the program gets a console window.
+- `clutch-native exec -- PROGRAM [ARG...]` runs a program with the helper's own standard
+  streams and returns its exit status, also without a console window. Killing the helper kills
+  the program, and on Windows everything the program started.
 
 `clutch-native version` prints its version. On Windows the program is built as a GUI program,
 so it prints nothing when you run it from a console.
