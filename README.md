@@ -54,8 +54,8 @@ The program has four modes:
 - `clutch-native run -- PROGRAM [ARG...]` runs a background job and records its process ID and
   exit status. On Windows neither it nor the program gets a console window.
 - `clutch-native exec -- PROGRAM [ARG...]` runs a program with the helper's own standard
-  streams and returns its exit status, also without a console window. If the helper is killed,
-  the program goes with it.
+  streams and returns its exit status, also without a console window. Killing the helper kills
+  the program, and on Windows everything the program started.
 
 `clutch-native version` prints its version. On Windows the program is built as a GUI program,
 so it prints nothing when you run it from a console.

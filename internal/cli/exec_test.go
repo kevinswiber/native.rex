@@ -55,6 +55,13 @@ func TestExecCannotStart(t *testing.T) {
 // A caller that gives up kills the helper, the only process it knows.
 func TestExecKilled(t *testing.T) {
 	cmd, report := execChild(t, "CLUTCH_NATIVE_TEST_HANG=1")
+	killAndExpectGone(t, cmd, report)
+}
+
+// killAndExpectGone starts cmd, kills it once the child has reported, and
+// waits for that child to be gone.
+func killAndExpectGone(t *testing.T, cmd *exec.Cmd, report string) {
+	t.Helper()
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
