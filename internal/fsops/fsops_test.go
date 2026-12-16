@@ -308,6 +308,10 @@ func TestRmdirFileLink(t *testing.T) {
 
 func TestRename(t *testing.T) {
 	dir := t.TempDir()
+	taken := Exists
+	if !hasNoReplace(t, dir) {
+		taken = Unsupported
+	}
 	src := filepath.Join(dir, "src")
 	write(t, filepath.Join(src, "keep"), "src")
 
@@ -329,7 +333,7 @@ func TestRename(t *testing.T) {
 			dest := filepath.Join(dir, "dest-"+name)
 			take(dest)
 			before, _ := os.Lstat(dest)
-			wantCode(t, Rename(src, dest), Exists)
+			wantCode(t, Rename(src, dest), taken)
 			mustExist(t, filepath.Join(src, "keep"))
 			after, err := os.Lstat(dest)
 			if err != nil || before.Mode() != after.Mode() {
@@ -339,6 +343,12 @@ func TestRename(t *testing.T) {
 	}
 
 	dest := filepath.Join(dir, "moved")
+	if taken == Unsupported {
+		wantCode(t, Rename(src, dest), Unsupported)
+		mustExist(t, filepath.Join(src, "keep"))
+		mustNotExist(t, dest)
+		return
+	}
 	if err := Rename(src, dest); err != nil {
 		t.Fatal(err)
 	}
@@ -355,6 +365,9 @@ func TestRename(t *testing.T) {
 
 func TestRenameLinkMovesTheLink(t *testing.T) {
 	dir := t.TempDir()
+	if !hasNoReplace(t, dir) {
+		t.Skip("atomic no-replace rename unavailable")
+	}
 	target := filepath.Join(dir, "target")
 	write(t, filepath.Join(target, "x"), "")
 	dirLink(t, target, filepath.Join(dir, "link"))
@@ -370,6 +383,9 @@ func TestRenameLinkMovesTheLink(t *testing.T) {
 
 func TestRenameRace(t *testing.T) {
 	dir := t.TempDir()
+	if !hasNoReplace(t, dir) {
+		t.Skip("atomic no-replace rename unavailable")
+	}
 	const workers, rounds = 16, 50
 	for r := 0; r < rounds; r++ {
 		dest := filepath.Join(dir, fmt.Sprintf("dest-%d", r))
