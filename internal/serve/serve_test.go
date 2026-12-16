@@ -63,7 +63,7 @@ func TestHello(t *testing.T) {
 	}
 	names := strings.Join(a[4:], " ")
 	for _, want := range []string{"fs.stat", "fs.list", "fs.mkdir", "fs.mkdirs", "fs.rmdir", "fs.remove", "fs.rename",
-		"fs.link", "hash.sha256", "proc.which", "proc.parent", "proc.alive", "lock.held", "lock", "run"} {
+		"fs.link", "hash.sha256", "proc.which", "proc.parent", "proc.alive", "lock.held", "lock", "run", "exec"} {
 		if !strings.Contains(" "+names+" ", " "+want+" ") {
 			t.Errorf("hello doesn't name %s: %q", want, names)
 		}
