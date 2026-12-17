@@ -64,6 +64,21 @@ The protocol, every operation and every error code are described in clutch.rex's
 [docs/native-helper.md](https://github.com/kevinswiber/clutch.rex/blob/main/docs/native-helper.md).
 Any program that speaks it can stand in for this one.
 
+### Modes planned for removal
+
+`exec` and `run` mainly exist because Rex on Windows opened a console window for every program
+its server started. Rex has fixed that: snapshot 3365 opens none, while snapshot 3317 and
+preview.3 still do. Once the fix is in a stable release, we plan to deprecate both modes.
+
+- `exec` would then only make sure that killing the helper also ends everything the program
+  started. Before dropping it we need to check that Rex does the same on a timeout.
+- `run` would then only record the process ID a little earlier than clutch.rex does itself.
+
+clutch.rex will stop using them first, and a later release of the helper will remove them. The
+helper tells clutch.rex which modes it has, so clutch.rex falls back to starting programs
+itself when one is missing. `serve` and `lock` stay. Until then, keep the helper on if your
+version of Rex still opens windows.
+
 ## Tests
 
 ```sh
