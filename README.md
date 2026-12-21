@@ -3,11 +3,15 @@
 A small compiled helper for [clutch.rex](https://github.com/kevinswiber/clutch.rex), the
 plugin manager for Rex. It is optional. clutch.rex works without it.
 
-Rex's Lua can open files and start programs, and nothing else. So clutch.rex starts `find`,
-`mkdir`, `shasum`, `flock` or a `cmd` line whenever it needs anything more. The helper answers
-those questions from the operating system instead, over a pipe, from one process. It also
-gives clutch.rex what shell tools can't: a move that is one atomic step and never replaces
-anything.
+In Rex 1.0, Lua can open files and start programs, and nothing else. So clutch.rex starts
+`find`, `mkdir`, `shasum`, `flock` or a `cmd` line whenever it needs anything more. The helper
+answers those questions from the operating system instead, over a pipe, from one process. It
+also gives clutch.rex what shell tools can't: a move that is one atomic step and never
+replaces anything.
+
+The Rex 1.1 previews add `rex.fs`, which can look up, list, read and write files. It can't
+move, link, remove or hash them, and its `mkdir` also succeeds when the directory is already
+there.
 
 ## Install
 
@@ -67,11 +71,13 @@ Any program that speaks it can stand in for this one.
 ### Modes planned for removal
 
 `exec` and `run` mainly exist because Rex on Windows opened a console window for every program
-its server started. Rex has fixed that: snapshot 3365 opens none, while snapshot 3317 and
-preview.3 still do. Once the fix is in a stable release, we plan to deprecate both modes.
+its server started. Server 1.1.0-preview.1 fixed that, but the stable release, 1.0.1, still
+opens them. Once the fix is in a stable release, we plan to deprecate both modes.
 
 - `exec` would then only make sure that killing the helper also ends everything the program
-  started. Before dropping it we need to check that Rex does the same on a timeout.
+  started. Server 1.1.0-preview.2 does the same on a timeout, on `kill()` and at the end of an
+  action. We checked that on macOS and Linux, but not yet on Windows, where `exec` is used.
+  Before we drop it, the check has to pass there and the fix has to be in a stable release.
 - `run` would then only record the process ID a little earlier than clutch.rex does itself.
 
 clutch.rex will stop using them first, and a later release of the helper will remove them. The
