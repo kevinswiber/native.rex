@@ -76,8 +76,8 @@ opens them. Once the fix is in a stable release, we plan to deprecate both modes
 
 - `exec` would then only make sure that killing the helper also ends everything the program
   started. Server 1.1.0-preview.2 does the same on a timeout, on `kill()` and at the end of an
-  action. We checked that on macOS and Linux, but not yet on Windows, where `exec` is used.
-  Before we drop it, the check has to pass there and the fix has to be in a stable release.
+  action, on Windows too. Before we drop `exec`, that fix has to be in a stable release and in
+  the server that Rex for Windows bundles.
 - `run` would then only record the process ID a little earlier than clutch.rex does itself.
 
 clutch.rex will stop using them first, and a later release of the helper will remove them. The
